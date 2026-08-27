@@ -1,0 +1,165 @@
+FOR MY DEAREST SISTER — a Raksha Bandhan gift
+=============================================
+
+There are two ways to use this. Pick one.
+
+
+-------------------------------------------------------------------
+OPTION 1 — JUST OPEN IT  (no installing anything)
+-------------------------------------------------------------------
+Double-click this file:
+
+    open-me/raksha-bandhan.html
+
+(If you built it yourself with Option 2, the same file lands in dist/.)
+
+That's it — it opens in your browser and everything works offline. You
+can email it, put it on a USB stick, or send it to your sister as one
+file.
+
+To add your photos, drop them into the images folder sitting next to it:
+
+    open-me/
+        raksha-bandhan.html
+        images/     <- your photos go here
+        music/      <- optional mp3 goes here
+
+(The list of filenames is in open-me/images/README.md.)
+
+Note: this file was built with the placeholder names still in it. To
+change the names or wording, use Option 2, then run
+`npm run build:single` to make a fresh copy of this file.
+
+The open-me folder plays no part in deploying — delete it before
+uploading to GitHub if you'd rather keep the repository tidy.
+
+
+-------------------------------------------------------------------
+OPTION 2 — EDIT IT  (needs Node.js 20.19 or newer)
+-------------------------------------------------------------------
+    npm install
+    npm run dev        ->  open http://localhost:5173
+
+Everything you'd want to change lives in ONE file:
+
+    src/data/siteConfig.js
+
+Both names, every heading and message, photo captions, the sibling
+cards, the letter, the final sign-off and the music path are all in
+there. You never need to open a component to change wording.
+
+When you're happy:
+
+    npm run build:single    ->  dist/raksha-bandhan.html  (one file)
+    npm run build           ->  dist/  (a normal website folder)
+
+
+-------------------------------------------------------------------
+YOUR PHOTOS
+-------------------------------------------------------------------
+Drop them into  public/images/  using the names listed in
+public/images/README.md (sister1.jpg, memory1.jpg, and so on).
+
+Any photo that isn't there yet shows an elegant placeholder naming
+the exact path to add — nothing breaks, and no stock photo is ever
+substituted for yours. To use different filenames or add more, edit
+the `memories` list in siteConfig.js.
+
+Resize photos to roughly 1600px on the long edge first. It keeps the
+site fast on a phone.
+
+
+-------------------------------------------------------------------
+MUSIC  (optional)
+-------------------------------------------------------------------
+Put one mp3 at  public/music/raksha-bandhan.mp3  and a small floating
+button appears. No file, no button. It never autoplays.
+
+
+-------------------------------------------------------------------
+OPTION 3 — EDIT IT FROM A WEB PAGE  (password protected)
+-------------------------------------------------------------------
+There is a small built-in editor. Sign in with a password and you
+can change every piece of text and upload photos from the browser,
+with no code and no rebuilding.
+
+    npm install
+    npm run build
+    ADMIN_PASSWORD="a long passphrase" npm start
+
+Then open:
+
+    http://localhost:3000/          the site
+    http://localhost:3000/admin/    the editor
+
+READ THIS BIT — it matters:
+
+This editor needs a real server. It will NOT work on GitHub Pages,
+on Netlify Drop, or by opening a file. Those only serve files; there
+is nothing there to run the editor.
+
+The site itself still works fine on all of them — it just uses the
+text built into it, exactly as before. The editor is an extra, not a
+replacement.
+
+To put the editor online, use a host that runs Node: Render, Railway
+or Fly.io. A render.yaml is included for Render.
+
+ALSO IMPORTANT: on free hosting plans, anything you save through the
+editor is erased whenever the site redeploys or restarts. That is how
+free plans work — they don't keep files. Two ways round it:
+
+  - Attach a persistent disk (usually a paid plan) and set DATA_DIR
+    to its folder, or
+  - Use the editor to get the wording right, then copy the final text
+    into src/data/siteConfig.js so it is built into the site for good.
+
+If you forget the password, change ADMIN_PASSWORD and restart.
+Eight wrong guesses locks sign-in for 15 minutes.
+
+
+-------------------------------------------------------------------
+PUTTING IT ON THE INTERNET  (free, via GitHub Pages)
+-------------------------------------------------------------------
+This project already contains the deploy setup, so GitHub does the
+building for you. You only have to flip one switch.
+
+1. Add your photos to  public/images/  FIRST, and edit
+   src/data/siteConfig.js with the real names. (You can do this later
+   and re-upload, but it's easier now.)
+
+2. Put these files in a GitHub repository.
+   - Easiest: on GitHub, create a new repository, then use
+     "Add file" -> "Upload files" and drag in everything from this
+     folder.
+   - Do NOT upload the  node_modules  or  dist  folders if you have
+     them. Nothing else needs excluding.
+   - Make sure the hidden  .github  folder comes along — it holds the
+     deploy instructions. If your file manager hides dotted folders,
+     turn on "show hidden files". Without it, nothing will deploy.
+
+3. In the repository: Settings -> Pages -> under "Build and
+   deployment", set Source to  GitHub Actions.
+
+4. That's it. Every push to the main branch rebuilds and republishes.
+   Watch progress in the "Actions" tab. The first run takes ~2 minutes.
+
+5. Your site will be at:
+       https://YOUR-USERNAME.github.io/YOUR-REPO-NAME/
+   The exact link is shown in Settings -> Pages when it's live.
+
+If the Actions tab shows nothing, the .github folder didn't upload —
+re-upload it and the deploy will start.
+
+Other hosts work too: run `npm run build` and drag the dist/ folder
+onto Netlify or Cloudflare Pages. No configuration needed.
+
+-------------------------------------------------------------------
+NOTES
+-------------------------------------------------------------------
+- Mobile-first; verified from 360px upward.
+- Fully keyboard navigable. In the photo viewer: arrows move, ESC closes.
+- Respects "reduce motion" — animation collapses to simple fades and
+  the confetti is suppressed.
+- Fonts are bundled, so there are no external requests and it works
+  with no internet connection.
